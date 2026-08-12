@@ -4,47 +4,71 @@
 [![EDMC Plugin](https://img.shields.io/badge/EDMC-Plugin-blue.svg)](https://github.1s/EDCD/EDMarketConnector)
 [![Python](https://img.shields.io/badge/Python-3.13%2B-green.svg)](https://www.python.org/)
 
-[Türkçe](#türkçe) | [English](#english)
-
 ---
 
-## Türkçe
+Talon Order Suite
+⚠️ GİZLİLİK VE ERİŞİM UYARISI ⚠️
+Bu EDMC (Elite Dangerous Market Connector) eklentisi, sadece Talon Order filosu (squadron) üyelerinin kullanımı için kapalı devre bir sistem olarak tasarlanmıştır. Eklentinin merkezi veritabanı (SecureVault v2) dışarıdan erişime tamamen kapalıdır. Filo yönetimi tarafından size tanımlanmış bir Kullanıcı Adı ve Şifre olmadan KOS (Kill on Sight) veritabanına erişemez, veri çekemez veya sistemi kullanamazsınız.
 
-**Talon Order Suite**, Elite Dangerous oyuncuları, özellikle de PvP ve filo (squadron) operasyonları ile ilgilenenler için geliştirilmiş çok fonksiyonlu bir **EDMC (E:D Market Connector)** eklentisidir.
+Talon Order Suite, Elite Dangerous evrenindeki düşman komutanları (KOS) ve rakip filoları gerçek zamanlı olarak takip etmenizi, PvP operasyonlarınızı detaylı raporlamanızı ve tuş atamalarınızı (Binds) bulutta güvenle saklamanızı sağlayan kapsamlı bir istihbarat ve operasyon aracıdır.
 
-### ✨ Öne Çıkan Özellikler
-* **Canlı Radar (Real-time Overlay):** Çatışmada hedef aldığınız düşman gemilerinin gövde (hull), kalkan ve alt sistem durumlarını anlık olarak filonuzdaki diğer üyelerle paylaşır ve ekranda yüzen şık bir overlay üzerinde gösterir.
-* **KOS & Düşman Takibi:** Girdiğiniz sistemlerdeki oyuncuları otomatik olarak yerel veritabanı ve Firebase üzerinden tarar; KOS veya düşman pilotlarla karşılaşıldığında sesli alarm çalar ve Discord'a otomatik bildirim gönderir.
-* **Post-Session PvP Raporu:** Geçmiş Journal loglarınızı tarayarak detaylı PvP leş (kill) raporları çıkarır, bunları HTML sayfasına dönüştürür veya Discord'a embed olarak raporlar.
-* **Yedekleme Araçları (Backup Tools):** Format veya oyun çökmesi gibi durumlarda kaybolma riskine karşı Elite Dangerous log klasörünüzü ve tuş atamalarınızı (`Bindings`) tek tıkla `.zip` olarak yedeklemenizi ve geri yüklemenizi sağlar.
-* **Çoklu Dil Desteği:** Arayüz üzerinden anlık olarak **Türkçe** veya **İngilizce** diline geçiş yapabilirsiniz.
-* **Oto-Güncelleme (Auto-Update):** GitHub reposunu takip ederek yeni güncellemeleri otomatik algılar ve tek tıkla güncellemenize olanak tanır.
+🚀 Temel Özellikler
+📡 Canlı Radar (Live Overlay)
+Hedeflediğiniz gemileri, anlık Hull (Gövde), Shield (Kalkan) ve Subsystem (Alt Sistem) can değerleriyle birlikte masaüstünüzde her zaman üstte duran şeffaf bir arayüzde (Overlay) gösterir.
 
-### 📥 Kurulum
-1. EDMC uygulamasının kapalı olduğundan emin olun.
-2. Bu repodaki dosyaları indirin ve EDMC'nin eklenti dizinine (`%LOCALAPPDATA%\EDMarketConnector\plugins\`) **"Kos Tracker"** adında bir klasör açarak içine atın.
-3. EDMC'yi başlatın; eklenti otomatik olarak yüklenecek ve `kos_database.json` dosyasını oluşturacaktır.
-4. Ayarlar menüsünden Firebase bağlantı adresinizi, şifrelerinizi ve Discord Webhook URL'lerinizi yapılandırın.
+Farenizle ekranın dilediğiniz yerine sürükleyip bırakabilirsiniz.
 
----
+⚔️ Otomatik Tehdit Algılama ve Discord Entegrasyonu
+Sisteminizde veya radarınızda bir "KOS" veya "Enemy" (Düşman Filo üyesi) belirdiğinde eklenti anında sesli alarm verir.
 
-## English
+Hedefin gemisi, tehdit seviyesi ve sistem bilgisi (İsteğe bağlı olarak) anında filonun Discord Radar kanalına webhook üzerinden iletilir (Otomatik ve Manuel mod seçenekleri mevcuttur).
 
-**Talon Order Suite** is a feature-rich **EDMC (E:D Market Connector)** plugin built for Elite Dangerous pilots, specifically tailored for PvP and squadron operations.
+📊 PvP Raporlama Sistemi (Kill Tracker)
+Belirlediğiniz süre zarfındaki (Son 12 saat veya Tüm Zamanlar) operasyon kayıtlarınızı tarayarak detaylı PvP raporları oluşturur.
 
-### ✨ Key Features
-* **Live Target Radar (Overlay):** Real-time tracking of targeted hostile ships' hull, shield, and subsystem health, synchronized with squadron members via a floating overlay panel.
-* **KOS & Enemy Tracker:** Automatically cross-references pilots in your system with a synchronized database, triggering audio alerts and Discord webhooks upon encountering hostile commanders.
-* **Post-Session PvP Report:** Scans your flight logs to generate comprehensive PvP kill statistics, outputting clean HTML reports or formatted Discord embeds.
-* **Backup & Restore Tools:** Protect your hard-earned progress and custom configurations by backing up and restoring your ED Journal logs and control bindings (`Bindings`) into a `.zip` archive with a single click.
-* **Multi-Language Support:** Fully switchable between **English** and **Turkish** interfaces dynamically.
-* **Auto-Updater:** Automatically checks your GitHub repository for updates and prompts you to update seamlessly.
+Hedeflerin rütbeleri, gemileri, bağlı oldukları Powerplay liderleri ve filolarıyla birlikte şık bir HTML sayfası (Web) veya doğrudan Discord Embed mesajı olarak rapor sunar.
 
-### 📥 Installation
-1. Make sure EDMC is completely closed.
-2. Download the files from this repository and place them into the EDMC plugins directory (`%LOCALAPPDATA%\EDMarketConnector\plugins\`) inside a new folder named **"Kos Tracker"**.
-3. Launch EDMC; the plugin will load automatically and generate the `kos_database.json` file.
-4. Configure your Firebase server URL, passwords, and Discord Webhook URLs from the settings menu.
+☁️ SecureVault v2 ile Kapalı Devre Senkronizasyon
+Firebase tabanlı gelişmiş Rol ve Yetki yönetimi (Master, Admin, User).
 
----
-*Developed by Cmdr Yu-gen (Talon Order)*
+Karmaşık veritabanı URL'leri veya gizli güvenlik anahtarları (Secret Keys) ile uğraşmanıza gerek kalmaz. Yalnızca filo yöneticinizden aldığınız Kullanıcı Adı ve Şifre ile giriş yaparsınız.
+
+💾 Bulut ve Lokal Yedekleme (Binds & Logs)
+Lokal Yedekleme: Elite Dangerous Log geçmişinizi ve Tuş atamalarınızı (Binds) bilgisayarınızda tek tıkla ZIP dosyası olarak yedekler.
+
+Bulut Binds Yedeklemesi: Tuş atamalarınızı (Binds) formata veya veri kaybına karşı saniyeler içinde şifreli bulut kasanıza kaydeder.
+
+Arayüz üzerinden buluttaki son yedeğinizin Tarihini ve Saatini görebilir, eski yedeği dilediğiniz an tek tıkla silebilirsiniz.
+
+🛠️ Kurulum
+Eklentinin en güncel sürümünü (load.py, vb.) ZIP olarak indirin.
+
+EDMC uygulamasını açın. Menüden File -> Settings -> Plugins (Dosya -> Ayarlar -> Eklentiler) sekmesine gidin.
+
+Eklenti klasörünü açın (Open klasör konumu...).
+
+İndirdiğiniz ZIP dosyasının içindeki Talon Order Suite klasörünü bu dizine çıkartın.
+
+EDMC'yi tamamen kapatıp yeniden başlatın.
+
+🔐 İlk Giriş ve Ayarlar
+Eklenti yüklendikten sonra EDMC arayüzünde "Talon Order Suite v1.2.0" başlığını göreceksiniz. Sistemi aktif hale getirmek için:
+
+Ayarlar / Giriş butonuna tıklayın.
+
+Açılan pencerede yöneticinizden aldığınız Kullanıcı Adı ve Şifre bilgilerini girerek "Sisteme Giriş Yap" butonuna tıklayın.
+
+Giriş başarılı olduğunda veritabanı otomatik olarak çekilir ve Rolünüz (Örn: USER, ADMIN) ekranda yeşil yazıyla belirir.
+
+(Opsiyonel) Filoya ait Discord Radar Webhook URL'nizi ilgili alana yapıştırıp "Lokal Ayarları Kaydet" diyerek bildirim sistemini aktif edebilirsiniz.
+
+👨‍💻 Rol ve Kullanıcı Yönetimi (Adminler İçin)
+Eğer MASTER veya ADMIN yetkisine sahipseniz, "Kullanıcı Yönetimi" sekmesi arayüzünüzde aktif olur:
+
+Yeni filo üyeleri için Kullanıcı Adı ve Şifre oluşturabilirsiniz.
+
+Filonuzdan ayrılan veya yetkisi alınan kullanıcıların hesaplarını sistemden tek tıkla silebilirsiniz.
+
+Toplu Ekleme (Bulk Add) özelliği ile onlarca KOS veya Enemy komutanını tek seferde veritabanına işleyebilirsiniz.
+
+Developed by Cmdr Yu-gen for the Talon Order Squadron.
